@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northern England 🇬🇧 — Exercices adaptés</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Nunito’, ‘Segoe UI’, Tahoma, sans-serif;
+background-color: #F5F0FF;
+color: #2D2D3D;
+min-height: 100vh;
+padding: 12px;
+font-size: 18px;
+line-height: 1.7;
+}
+
+.container { max-width: 750px; margin: 0 auto; }
+
+/* ===== HEADER ===== */
+.header {
+text-align: center;
+padding: 24px 16px;
+margin-bottom: 20px;
+background: linear-gradient(135deg, #4338CA, #6366F1);
+border-radius: 24px;
+color: #FFFFFF;
+}
+
+.header h1 {
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 2rem;
+margin-bottom: 6px;
+}
+
+.header .sub {
+font-size: 1.05rem;
+opacity: 0.9;
+}
+
+/* ===== ENCOURAGEMENT BANNER ===== */
+.encourage {
+text-align: center;
+padding: 14px;
+background-color: #FEF9C3;
+border: 2px solid #FCD34D;
+border-radius: 16px;
+margin-bottom: 18px;
+font-size: 1.05rem;
+color: #92400E;
+font-weight: 600;
+}
+
+/* ===== PROGRESS ===== */
+.gprog {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 14px 18px;
+background-color: #FFFFFF;
+border-radius: 16px;
+margin-bottom: 18px;
+box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+border: 2px solid #E0E4EF;
+}
+
+.gprog .emoji { font-size: 1.8rem; }
+
+.gprog .bar {
+flex: 1;
+background-color: #E8ECF4;
+border-radius: 50px;
+height: 18px;
+overflow: hidden;
+}
+
+.gprog .bar-fill {
+height: 100%;
+background: linear-gradient(90deg, #A78BFA, #7C3AED);
+border-radius: 50px;
+transition: width 0.8s ease;
+width: 0%;
+}
+
+.gprog .pct {
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.2rem;
+font-weight: 700;
+color: #7C3AED;
+min-width: 50px;
+text-align: right;
+}
+
+/* ===== TABS ===== */
+.tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 20px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.tab {
+padding: 12px 18px;
+border: 3px solid #D1D5DB;
+border-radius: 50px;
+background-color: #FFFFFF;
+cursor: pointer;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: #4A5568;
+transition: all 0.3s;
+user-select: none;
+}
+
+.tab:hover {
+border-color: #7C3AED;
+color: #7C3AED;
+transform: translateY(-3px);
+}
+
+.tab.active {
+background-color: #7C3AED;
+color: #FFFFFF;
+border-color: #7C3AED;
+box-shadow: 0 6px 16px rgba(124,58,237,0.3);
+transform: translateY(-3px);
+}
+
+/* ===== SECTIONS ===== */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== CARD ===== */
+.card {
+background-color: #FFFFFF;
+border-radius: 20px;
+padding: 24px;
+margin-bottom: 18px;
+box-shadow: 0 3px 16px rgba(0,0,0,0.05);
+border: 2px solid #E0E4EF;
+}
+
+.card h3 {
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.3rem;
+margin-bottom: 14px;
+color: #7C3AED;
+}
+
+.card .instr {
+color: #4A5568;
+margin-bottom: 16px;
+font-size: 1.05rem;
+line-height: 1.8;
+font-weight: 600;
+}
+
+/* ===== HELP BOX ===== */
+.help {
+background-color: #EDE9FE;
+border: 2px solid #C4B5FD;
+border-radius: 16px;
+padding: 16px 18px;
+margin-bottom: 18px;
+font-size: 1rem;
+line-height: 1.8;
+color: #5B21B6;
+}
+
+.help strong { color: #7C3AED; }
+
+/* ===== MEMO BOX (lesson flashcards) ===== */
+.memo {
+background: linear-gradient(135deg, #EDE9FE, #F5F3FF);
+border: 2px solid #C4B5FD;
+border-radius: 18px;
+padding: 18px;
+margin-bottom: 14px;
+}
+
+.memo h4 {
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.15rem;
+color: #7C3AED;
+margin-bottom: 10px;
+}
+
+.memo-row {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 14px;
+background-color: #FFFFFF;
+border-radius: 12px;
+margin-bottom: 8px;
+font-size: 1.05rem;
+border: 1px solid #E0E4EF;
+}
+
+.memo-row .em { font-size: 1.4rem; flex-shrink: 0; }
+.memo-row .en { font-weight: 800; color: #1a1a2e; }
+.memo-row .ar { color: #A78BFA; margin: 0 6px; }
+.memo-row .fr { color: #6B7280; font-weight: 600; }
+
+/* ===== QCM (big buttons) ===== */
+.q-block {
+margin-bottom: 20px;
+padding: 18px;
+background-color: #FAFAFE;
+border-radius: 16px;
+border: 2px solid #E2E8F0;
+}
+
+.q-block .qtxt {
+font-weight: 700;
+margin-bottom: 6px;
+font-size: 1.1rem;
+line-height: 1.6;
+color: #1a1a2e;
+}
+
+.q-block .qhelp {
+font-size: 0.92rem;
+color: #7C3AED;
+margin-bottom: 12px;
+font-weight: 600;
+font-style: italic;
+}
+
+.q-opts {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.q-opt {
+padding: 14px 20px;
+border: 3px solid #D1D5DB;
+border-radius: 14px;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+font-size: 1.05rem;
+font-weight: 600;
+background-color: #FFFFFF;
+color: #1a1a2e;
+user-select: none;
+transition: all 0.25s;
+text-align: left;
+}
+
+.q-opt:hover {
+border-color: #7C3AED;
+background-color: #F5F3FF;
+transform: translateX(4px);
+}
+
+.q-opt.correct-answer {
+border-color: #10B981 !important;
+background-color: #D1FAE5 !important;
+color: #065F46 !important;
+}
+
+.q-opt.wrong-answer {
+border-color: #EF4444 !important;
+background-color: #FEE2E2 !important;
+color: #991B1B !important;
+text-decoration: line-through;
+}
+
+.q-feedback {
+margin-top: 10px;
+padding: 12px 16px;
+border-radius: 12px;
+font-size: 1rem;
+font-weight: 700;
+display: none;
+line-height: 1.6;
+}
+
+.q-feedback.visible { display: block; animation: fadeIn 0.3s ease; }
+
+.q-feedback.correct-fb {
+background-color: #D1FAE5;
+color: #065F46;
+border: 2px solid #10B981;
+}
+
+.q-feedback.wrong-fb {
+background-color: #FEF3C7;
+color: #92400E;
+border: 2px solid #FCD34D;
+}
+
+/* ===== FILL-IN ===== */
+.fill-block {
+padding: 16px;
+background-color: #FAFAFE;
+border-radius: 16px;
+margin-bottom: 12px;
+border: 2px solid #E2E8F0;
+font-size: 1.05rem;
+line-height: 2;
+}
+
+.fill-block input {
+width: 160px;
+padding: 10px 14px;
+border: 3px solid #D1D5DB;
+border-radius: 12px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 1.05rem;
+font-weight: 700;
+text-align: center;
+outline: none;
+color: #1a1a2e;
+background-color: #FFFFFF;
+transition: border-color 0.3s;
+}
+
+.fill-block input:focus {
+border-color: #7C3AED;
+box-shadow: 0 0 0 4px rgba(124,58,237,0.15);
+}
+
+.fill-block input.correct {
+border-color: #10B981 !important;
+background-color: #D1FAE5 !important;
+color: #065F46 !important;
+}
+
+.fill-block input.incorrect {
+border-color: #EF4444 !important;
+background-color: #FEE2E2 !important;
+color: #991B1B !important;
+}
+
+.fill-hint {
+display: block;
+font-size: 0.92rem;
+color: #7C3AED;
+font-weight: 600;
+margin-top: 4px;
+}
+
+.fill-corr {
+font-size: 0.95rem;
+color: #10B981;
+font-weight: 800;
+display: none;
+margin-left: 6px;
+}
+
+.fill-corr.visible { display: inline; }
+
+/* ===== WORD BANK ===== */
+.word-bank {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+padding: 14px;
+background-color: #EDE9FE;
+border-radius: 14px;
+margin-bottom: 16px;
+justify-content: center;
+}
+
+.word-bank-item {
+padding: 8px 18px;
+background-color: #7C3AED;
+color: #FFFFFF;
+border-radius: 50px;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1rem;
+font-weight: 600;
+cursor: pointer;
+user-select: none;
+transition: all 0.2s;
+}
+
+.word-bank-item:hover { transform: scale(1.05); }
+.word-bank-item.used { opacity: 0.3; pointer-events: none; }
+
+/* ===== TRUE / FALSE ===== */
+.tf-row {
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding: 16px;
+background-color: #FAFAFE;
+border-radius: 16px;
+margin-bottom: 12px;
+border: 2px solid #E2E8F0;
+}
+
+.tf-text {
+font-size: 1.05rem;
+font-weight: 700;
+line-height: 1.6;
+}
+
+.tf-btns { display: flex; gap: 10px; }
+
+.tf-btn {
+flex: 1;
+padding: 12px;
+border: 3px solid #D1D5DB;
+border-radius: 14px;
+cursor: pointer;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+background-color: #FFFFFF;
+color: #1a1a2e;
+user-select: none;
+transition: all 0.25s;
+text-align: center;
+}
+
+.tf-btn:hover { border-color: #7C3AED; background-color: #F5F3FF; }
+
+.tf-btn.correct-answer {
+border-color: #10B981 !important;
+background-color: #D1FAE5 !important;
+color: #065F46 !important;
+}
+
+.tf-btn.wrong-answer {
+border-color: #EF4444 !important;
+background-color: #FEE2E2 !important;
+color: #991B1B !important;
+}
+
+.tf-expl {
+font-size: 0.92rem;
+padding: 10px 14px;
+border-radius: 10px;
+display: none;
+font-weight: 600;
+line-height: 1.6;
+}
+
+.tf-expl.visible { display: block; animation: fadeIn 0.3s ease; }
+
+.tf-expl.ok { background-color: #D1FAE5; color: #065F46; }
+.tf-expl.nope { background-color: #FEF3C7; color: #92400E; }
+
+/* ===== MATCH ===== */
+.match-pool {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+padding: 14px;
+background-color: #EDE9FE;
+border-radius: 16px;
+margin-bottom: 16px;
+min-height: 50px;
+justify-content: center;
+}
+
+.match-chip {
+padding: 10px 18px;
+background-color: #7C3AED;
+color: #FFFFFF;
+border-radius: 50px;
+cursor: pointer;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1rem;
+font-weight: 600;
+user-select: none;
+transition: all 0.2s;
+}
+
+.match-chip.placed { opacity: 0.25; pointer-events: none; }
+.match-chip.sel { outline: 4px solid #F59E0B; outline-offset: 3px; }
+
+.match-target {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.match-row {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 12px 16px;
+background-color: #FAFAFE;
+border-radius: 14px;
+border: 2px solid #E2E8F0;
+}
+
+.match-row .desc {
+flex: 1;
+font-size: 1rem;
+font-weight: 600;
+line-height: 1.5;
+}
+
+.match-zone {
+min-width: 140px;
+min-height: 44px;
+border: 3px dashed #C4B5FD;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 0.95rem;
+color: #A78BFA;
+padding: 6px 10px;
+background-color: #FFFFFF;
+cursor: pointer;
+transition: all 0.3s;
+font-weight: 600;
+}
+
+.match-zone.filled {
+border-style: solid;
+border-color: #7C3AED;
+background-color: #EDE9FE;
+color: #1a1a2e;
+}
+
+.match-zone.correct {
+border-color: #10B981 !important;
+background-color: #D1FAE5 !important;
+color: #065F46 !important;
+}
+
+.match-zone.incorrect {
+border-color: #EF4444 !important;
+background-color: #FEE2E2 !important;
+color: #991B1B !important;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+padding: 14px 30px;
+border: none;
+border-radius: 50px;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.3s;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+}
+
+.btn-p {
+background-color: #7C3AED;
+color: #FFFFFF;
+box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+}
+
+.btn-p:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(124,58,237,0.4); }
+
+.btn-g {
+background-color: #10B981;
+color: #FFFFFF;
+box-shadow: 0 4px 14px rgba(16,185,129,0.3);
+}
+
+.btn-g:hover { transform: translateY(-3px); }
+
+.btn-r {
+background-color: #E5E7EB;
+color: #374151;
+}
+
+.btn-r:hover { background-color: #D1D5DB; }
+
+.btn-group {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+margin-top: 18px;
+justify-content: center;
+}
+
+.btn-next {
+background-color: #F59E0B;
+color: #FFFFFF;
+box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+margin-top: 14px;
+}
+
+/* ===== RESULT ===== */
+.result {
+padding: 18px 20px;
+border-radius: 16px;
+text-align: center;
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.15rem;
+margin-top: 16px;
+display: none;
+animation: fadeIn 0.4s ease;
+line-height: 1.6;
+}
+
+.result.show { display: block; }
+
+.result.great {
+background-color: #D1FAE5;
+color: #065F46;
+border: 3px solid #10B981;
+}
+
+.result.ok {
+background-color: #FEF3C7;
+color: #92400E;
+border: 3px solid #FCD34D;
+}
+
+.result.retry {
+background-color: #FEE2E2;
+color: #991B1B;
+border: 3px solid #EF4444;
+}
+
+/* ===== CONFETTI ===== */
+#confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; }
+
+/* ===== SCORE ===== */
+.score-bar {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 16px;
+}
+
+.score-bar .lbl {
+font-family: ‘Baloo 2’, sans-serif;
+font-size: 1.1rem;
+color: #6B7280;
+}
+
+.score-bar .lbl span { color: #7C3AED; font-weight: 800; font-size: 1.2rem; }
+
+.score-bar .pbar {
+flex: 1;
+height: 12px;
+background-color: #E8ECF4;
+border-radius: 50px;
+overflow: hidden;
+}
+
+.score-bar .pfill {
+height: 100%;
+background: linear-gradient(90deg, #A78BFA, #7C3AED);
+border-radius: 50px;
+transition: width 0.5s ease;
+width: 0%;
+}
+
+@media (max-width: 500px) {
+body { font-size: 16px; padding: 10px; }
+.header h1 { font-size: 1.6rem; }
+.q-opt { padding: 12px 16px; }
+.fill-block input { width: 130px; }
+}
+</style>
+
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="container">
+
+  <div class="header">
+    <h1>🏰🇬🇧 Northern England</h1>
+    <p class="sub">Exercices adaptés — Tu vas y arriver ! 💪</p>
+  </div>
+
+  <div class="encourage" id="encourageMsg">🌟 Prends ton temps, lis bien chaque question. Tu peux toujours revenir à la leçon ! 🌟</div>
+
+  <div class="gprog">
+    <span class="emoji">⭐</span>
+    <div class="bar"><div class="bar-fill" id="gBar"></div></div>
+    <span class="pct" id="gPct">0%</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="lesson">📖 Leçon</div>
+    <div class="tab" data-tab="ex1">🗺️ Les villes</div>
+    <div class="tab" data-tab="ex2">⚔️ Les Vikings</div>
+    <div class="tab" data-tab="ex3">🏰 Durham</div>
+    <div class="tab" data-tab="ex4">🎡🎸 Manchester & Liverpool</div>
+    <div class="tab" data-tab="ex5">📝 Vocabulaire</div>
+  </div>
+
+  <!-- ==================== LEÇON ==================== -->
+
+  <div class="section active" id="lesson">
+    <div class="card">
+      <h3>📖 Ce que tu dois retenir</h3>
+      <p class="instr">Voici les choses les plus importantes. Lis tranquillement, tu peux revenir ici à tout moment ! 😊</p>
+
+```
+  <div class="memo">
+    <h4>🗺️ Les villes importantes</h4>
+    <div class="memo-row"><span class="em">🏙️</span><span class="en">London</span><span class="ar">→</span><span class="fr">La capitale, au sud-est</span></div>
+    <div class="memo-row"><span class="em">⚽</span><span class="en">Manchester</span><span class="ar">→</span><span class="fr">Ville moderne, au nord-ouest</span></div>
+    <div class="memo-row"><span class="em">🎸</span><span class="en">Liverpool</span><span class="ar">→</span><span class="fr">Ville de musique, au nord-ouest</span></div>
+    <div class="memo-row"><span class="em">🏰</span><span class="en">York</span><span class="ar">→</span><span class="fr">Ville médiévale, au nord</span></div>
+    <div class="memo-row"><span class="em">⛪</span><span class="en">Durham</span><span class="ar">→</span><span class="fr">Ville médiévale, au nord-est</span></div>
+  </div>
+
+  <div class="memo">
+    <h4>⚔️ Les Vikings — Ce qu'il faut retenir</h4>
+    <div class="memo-row"><span class="em">🇳🇴</span><span class="en">Norway</span><span class="ar">→</span><span class="fr">Ils venaient de Norvège</span></div>
+    <div class="memo-row"><span class="em">⛵</span><span class="en">Ships</span><span class="ar">→</span><span class="fr">Ils arrivaient en bateau</span></div>
+    <div class="memo-row"><span class="em">⛪</span><span class="en">Monasteries</span><span class="ar">→</span><span class="fr">Ils attaquaient les monastères</span></div>
+    <div class="memo-row"><span class="em">👑</span><span class="en">King Alfred</span><span class="ar">→</span><span class="fr">Le roi qui a battu les Vikings</span></div>
+    <div class="memo-row"><span class="em">📜</span><span class="en">Danelaw</span><span class="ar">→</span><span class="fr">La zone viking au nord</span></div>
+  </div>
+
+  <div class="memo">
+    <h4>🏰 Durham au Moyen Âge</h4>
+    <div class="memo-row"><span class="em">🏰</span><span class="en">Castle</span><span class="ar">→</span><span class="fr">Château = protégeait la ville</span></div>
+    <div class="memo-row"><span class="em">⛪</span><span class="en">Cathedral</span><span class="ar">→</span><span class="fr">Cathédrale = lieu religieux</span></div>
+    <div class="memo-row"><span class="em">🧑‍🌾</span><span class="en">Farmers</span><span class="ar">→</span><span class="fr">Fermiers</span></div>
+    <div class="memo-row"><span class="em">🙏</span><span class="en">Monks</span><span class="ar">→</span><span class="fr">Moines (vivaient dans la cathédrale)</span></div>
+    <div class="memo-row"><span class="em">🌉</span><span class="en">Bridge</span><span class="ar">→</span><span class="fr">Pont sur la rivière Wear</span></div>
+  </div>
+
+  <div class="memo">
+    <h4>🎡 Manchester & 🎸 Liverpool</h4>
+    <div class="memo-row"><span class="em">⚽</span><span class="en">Etihad Stadium</span><span class="ar">→</span><span class="fr">Stade de Manchester City</span></div>
+    <div class="memo-row"><span class="em">🎡</span><span class="en">Eye of Manchester</span><span class="ar">→</span><span class="fr">Grande roue</span></div>
+    <div class="memo-row"><span class="em">🎵</span><span class="en">The Beatles Story</span><span class="ar">→</span><span class="fr">Musée sur les Beatles (Liverpool)</span></div>
+    <div class="memo-row"><span class="em">⚽</span><span class="en">Liverpool FC / Anfield</span><span class="ar">→</span><span class="fr">Club de foot de Liverpool</span></div>
+    <div class="memo-row"><span class="em">🛍️</span><span class="en">Liverpool ONE</span><span class="ar">→</span><span class="fr">Centre commercial (160 magasins)</span></div>
+  </div>
+
+  <div class="btn-group">
+    <button class="btn btn-p" onclick="goTab('ex1')">Je suis prête, on commence ! 🚀</button>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== EX1: Les villes ==================== -->
+
+  <div class="section" id="ex1">
+    <div class="score-bar"><span class="lbl">Score : <span id="s1">0</span>/<span id="t1">0</span></span><div class="pbar"><div class="pfill" id="p1"></div></div></div>
+    <div class="card">
+      <h3>🗺️ Exercice 1 — Où se trouvent ces villes ?</h3>
+      <p class="instr">Pour chaque ville, clique sur la bonne réponse. Prends ton temps ! 😊</p>
+      <div class="help">💡 <strong>Rappel :</strong><br>🧭 North = nord &nbsp;|&nbsp; South = sud &nbsp;|&nbsp; East = est &nbsp;|&nbsp; West = ouest<br>📍 Midlands = le centre de l'Angleterre</div>
+      <div id="ex1Box"></div>
+      <div class="btn-group">
+        <button class="btn btn-r" onclick="goTab('lesson')">📖 Revoir la leçon</button>
+        <button class="btn btn-g" onclick="goTab('ex2')">Exercice suivant →</button>
+      </div>
+      <div class="result" id="r1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EX2: Vikings ==================== -->
+
+  <div class="section" id="ex2">
+    <div class="score-bar"><span class="lbl">Score : <span id="s2">0</span>/<span id="t2">0</span></span><div class="pbar"><div class="pfill" id="p2"></div></div></div>
+    <div class="card">
+      <h3>⚔️ Exercice 2 — Les Vikings</h3>
+      <p class="instr">Complète chaque phrase avec le bon mot. Tu as une banque de mots pour t'aider ! 🎒</p>
+      <div class="help">💡 <strong>Rappel :</strong> Les Vikings venaient de <strong>Norvège</strong> 🇳🇴 en <strong>bateau</strong> ⛵ et attaquaient les <strong>monastères</strong> ⛪</div>
+      <div id="ex2Bank"></div>
+      <div id="ex2Box"></div>
+      <div class="btn-group">
+        <button class="btn btn-p" onclick="checkEx2()">Vérifier ✓</button>
+        <button class="btn btn-r" onclick="initEx2()">Recommencer</button>
+        <button class="btn btn-r" onclick="goTab('lesson')">📖 Leçon</button>
+      </div>
+      <div class="result" id="r2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EX3: Durham ==================== -->
+
+  <div class="section" id="ex3">
+    <div class="score-bar"><span class="lbl">Score : <span id="s3">0</span>/<span id="t3">0</span></span><div class="pbar"><div class="pfill" id="p3"></div></div></div>
+    <div class="card">
+      <h3>🏰 Exercice 3 — Durham : Vrai ou Faux ?</h3>
+      <p class="instr">Lis chaque phrase et clique sur ✅ Vrai ou ❌ Faux.</p>
+      <div class="help">💡 <strong>Rappel :</strong> Durham avait un <strong>château</strong> 🏰 et une <strong>cathédrale</strong> ⛪. Les <strong>moines</strong> 🙏 y vivaient. Il n'y avait <strong>pas</strong> de voitures ni d'électricité !</div>
+      <div id="ex3Box"></div>
+      <div class="btn-group">
+        <button class="btn btn-r" onclick="goTab('lesson')">📖 Leçon</button>
+        <button class="btn btn-g" onclick="goTab('ex4')">Exercice suivant →</button>
+      </div>
+      <div class="result" id="r3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EX4: Manchester & Liverpool ==================== -->
+
+  <div class="section" id="ex4">
+    <div class="score-bar"><span class="lbl">Score : <span id="s4">0</span>/<span id="t4">0</span></span><div class="pbar"><div class="pfill" id="p4"></div></div></div>
+    <div class="card">
+      <h3>🎡🎸 Exercice 4 — Manchester & Liverpool</h3>
+      <p class="instr">Clique sur le mot puis sur la case qui correspond. C'est facile, tu vas voir ! 😊</p>
+      <div class="help">💡 <strong>Rappel :</strong><br>
+        🎡 Eye of Manchester = grande roue<br>
+        ⚽ Etihad = stade de Manchester City<br>
+        🎵 Beatles Story = musée de musique (Liverpool)<br>
+        🛍️ Liverpool ONE = centre commercial</div>
+      <div id="ex4Box"></div>
+      <div class="btn-group">
+        <button class="btn btn-p" onclick="checkEx4()">Vérifier ✓</button>
+        <button class="btn btn-r" onclick="initEx4()">Recommencer</button>
+      </div>
+      <div class="result" id="r4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== EX5: Vocabulaire ==================== -->
+
+  <div class="section" id="ex5">
+    <div class="score-bar"><span class="lbl">Score : <span id="s5">0</span>/<span id="t5">0</span></span><div class="pbar"><div class="pfill" id="p5"></div></div></div>
+    <div class="card">
+      <h3>📝 Exercice 5 — Le vocabulaire</h3>
+      <p class="instr">Choisis la bonne traduction pour chaque mot. Tu peux le faire ! 💪</p>
+      <div id="ex5Box"></div>
+      <div class="btn-group">
+        <button class="btn btn-r" onclick="goTab('lesson')">📖 Revoir la leçon</button>
+      </div>
+      <div class="result" id="r5"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== TABS =====
+function goTab(id) {
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelector('.tab[data-tab="'+id+'"]').classList.add('active');
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Update encouragement
+  var msgs = [
+    '🌟 Tu fais du super travail ! Continue comme ça ! 🌟',
+    '💪 Chaque exercice te rend plus forte ! Tu gères !',
+    '🎯 Prends ton temps, relis si besoin. Tu es capable !',
+    '⭐ Bravo de continuer ! Chaque effort compte !',
+    '🌈 Tu progresses à chaque question, c\'est super !'
+  ];
+  document.getElementById('encourageMsg').textContent = msgs[Math.floor(Math.random()*msgs.length)];
+}
+document.querySelectorAll('.tab').forEach(function(t) {
+  t.addEventListener('click', function(){goTab(t.dataset.tab);});
+});
+
+// ===== UTILS =====
+function shuffle(a) {
+  var arr=a.slice();
+  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
+  return arr;
+}
+function norm(s){return s.trim().toLowerCase();}
+
+var exS={1:0,2:0,3:0,4:0,5:0};
+var exT={1:0,2:0,3:0,4:0,5:0};
+
+function updateGlobal(){
+  var s=0,t=0;
+  for(var k in exS){s+=exS[k];t+=exT[k];}
+  var p=t>0?Math.round(s/t*100):0;
+  document.getElementById('gBar').style.width=p+'%';
+  document.getElementById('gPct').textContent=p+'%';
+}
+
+function showRes(id,c,t){
+  var el=document.getElementById(id);
+  var p=Math.round(c/t*100);
+  if(p>=80){el.className='result show great';el.textContent='🎉🎉 SUPER ! '+c+'/'+t+' — Tu es une championne ! 🏆';doConfetti();}
+  else if(p>=50){el.className='result show ok';el.textContent='👍 C\'est bien ! '+c+'/'+t+' — Continue, tu progresses ! 💪';}
+  else{el.className='result show retry';el.textContent='😊 '+c+'/'+t+' — Ce n\'est pas grave ! Relis la leçon et réessaie, tu vas y arriver ! 📖';}
+  updateGlobal();
+}
+
+function updScore(n){
+  document.getElementById('s'+n).textContent=exS[n];
+  document.getElementById('p'+n).style.width=(exT[n]>0?Math.round(exS[n]/exT[n]*100):0)+'%';
+}
+
+// ===== EX1: Cities QCM =====
+var ex1Data = [
+  {q:'🏙️ Où se trouve Manchester ?',help:'Manchester est dans le nord de l\'Angleterre, côté ouest.',opts:['🧭 North-West (nord-ouest)','🧭 South-East (sud-est)','🧭 North-East (nord-est)'],ans:0,fb:'✅ Bravo ! Manchester est bien au North-West (nord-ouest) !',fbw:'La bonne réponse est North-West (nord-ouest). Regarde la carte dans ta leçon ! 🗺️'},
+  {q:'🎸 Où se trouve Liverpool ?',help:'Liverpool est près de Manchester, aussi dans le nord-ouest.',opts:['🧭 North-West (nord-ouest)','🧭 South (sud)','🧭 Midlands (centre)'],ans:0,fb:'✅ Super ! Liverpool est au North-West, comme Manchester !',fbw:'Liverpool est aussi au North-West. Les deux villes sont proches ! 🗺️'},
+  {q:'🏰 York est une ville...',help:'York a beaucoup d\'histoire, elle date du Moyen Âge.',opts:['🏰 Medieval (médiévale)','🏙️ Modern (moderne)','🏖️ Seaside (balnéaire)'],ans:0,fb:'✅ Oui ! York est une ville médiévale (medieval) ! 🏰',fbw:'York est médiévale (medieval) = elle date du Moyen Âge ! 🏰'},
+  {q:'⛪ Où se trouve Durham ?',help:'Durham est dans le nord, mais du côté est.',opts:['🧭 North-East (nord-est)','🧭 South (sud)','🧭 North-West (nord-ouest)'],ans:0,fb:'✅ Parfait ! Durham est au North-East (nord-est) ! ⛪',fbw:'Durham est au North-East (nord-est) de l\'Angleterre.'},
+  {q:'🏙️ Où se trouve London ?',help:'London est la capitale, elle est en bas à droite sur la carte.',opts:['🧭 South-East (sud-est)','🧭 North (nord)','🧭 West (ouest)'],ans:0,fb:'✅ Bravo ! London est au South-East (sud-est) ! 🏙️',fbw:'London est au South-East (sud-est), c\'est la capitale !'},
+];
+
+function initEx1(){
+  exS[1]=0; exT[1]=ex1Data.length;
+  document.getElementById('t1').textContent=ex1Data.length;
+  updScore(1);
+  document.getElementById('r1').className='result';
+  var box=document.getElementById('ex1Box');
+  box.innerHTML='';
+  box._ans=0;
+  ex1Data.forEach(function(item,qi){
+    var d=document.createElement('div');
+    d.className='q-block';
+    d.id='q1-'+qi;
+    d.innerHTML='<p class="qtxt">'+(qi+1)+'. '+item.q+'</p><p class="qhelp">💡 '+item.help+'</p><div class="q-opts" id="q1o-'+qi+'">'+
+      item.opts.map(function(o,oi){return '<div class="q-opt" data-qi="'+qi+'" data-oi="'+oi+'" onclick="clickEx1(this)">'+o+'</div>';}).join('')+
+      '</div><div class="q-feedback" id="q1f-'+qi+'"></div>';
+    box.appendChild(d);
+  });
+}
+
+function clickEx1(el){
+  var qi=parseInt(el.dataset.qi),oi=parseInt(el.dataset.oi);
+  var par=el.parentElement;
+  if(par.dataset.done) return;
+  par.dataset.done='1';
+  var item=ex1Data[qi];
+  var fb=document.getElementById('q1f-'+qi);
+  par.querySelectorAll('.q-opt').forEach(function(o,i){
+    if(i===item.ans) o.classList.add('correct-answer');
+    if(i===oi && oi!==item.ans) o.classList.add('wrong-answer');
+  });
+  if(oi===item.ans){
+    exS[1]++;
+    fb.className='q-feedback visible correct-fb';
+    fb.textContent=item.fb;
+  } else {
+    fb.className='q-feedback visible wrong-fb';
+    fb.textContent='💡 '+item.fbw;
+  }
+  updScore(1);
+  var box=document.getElementById('ex1Box');
+  box._ans++;
+  if(box._ans===ex1Data.length) showRes('r1',exS[1],exT[1]);
+}
+
+// ===== EX2: Vikings Fill-in with Word Bank =====
+var ex2Items = [
+  {text:'Les Vikings venaient de ___ (= Norvège).', ans:'norway', hint:'🇳🇴 Le pays scandinave en anglais'},
+  {text:'Ils arrivaient sur des ___ (= bateaux).', ans:'ships', hint:'⛵ Comment dit-on "navires" ?'},
+  {text:'Ils attaquaient les ___ (= monastères).', ans:'monasteries', hint:'⛪ Lieux où vivaient les moines'},
+  {text:'Le roi ___ a battu les Vikings.', ans:'alfred', hint:'👑 Prénom du roi anglais'},
+  {text:'La zone viking au nord s\'appelait ___.', ans:'danelaw', hint:'📜 Commence par "Dane..."'},
+];
+var ex2Words = ['Norway','Ships','Monasteries','Alfred','Danelaw'];
+
+function initEx2(){
+  exS[2]=0; exT[2]=ex2Items.length;
+  document.getElementById('t2').textContent=ex2Items.length;
+  updScore(2);
+  document.getElementById('r2').className='result';
+  var bank=document.getElementById('ex2Bank');
+  bank.innerHTML='<div class="word-bank">'+shuffle(ex2Words).map(function(w){
+    return '<div class="word-bank-item" onclick="this.classList.toggle(\'sel\')">'+w+'</div>';
+  }).join('')+'</div>';
+  var box=document.getElementById('ex2Box');
+  box.innerHTML='';
+  ex2Items.forEach(function(item,i){
+    var parts=item.text.split('___');
+    var d=document.createElement('div');
+    d.className='fill-block';
+    d.innerHTML=(i+1)+'. '+parts[0]+'<input type="text" id="e2i-'+i+'" autocomplete="off" spellcheck="false"><span class="fill-corr" id="e2c-'+i+'"></span>'+parts[1]+'<span class="fill-hint">💡 '+item.hint+'</span>';
+    box.appendChild(d);
+  });
+}
+
+function checkEx2(){
+  var c=0;
+  ex2Items.forEach(function(item,i){
+    var inp=document.getElementById('e2i-'+i);
+    var corr=document.getElementById('e2c-'+i);
+    if(norm(inp.value)===item.ans){
+      inp.className='correct'; corr.classList.remove('visible'); c++;
+    } else {
+      inp.className='incorrect'; corr.textContent=' → '+ex2Words[i]; corr.classList.add('visible');
+    }
+  });
+  exS[2]=c; updScore(2); showRes('r2',c,ex2Items.length);
+}
+
+// ===== EX3: Durham True/False =====
+var ex3Data = [
+  {text:'🏰 Durham avait un château et une cathédrale.',ans:true,ok:'✅ Oui ! Castle + Cathedral !',nope:''},
+  {text:'🙏 Les moines vivaient dans la cathédrale.',ans:true,ok:'✅ Exact ! Les monks vivaient dans la cathedral.',nope:''},
+  {text:'🚗 Il y avait des voitures à Durham.',ans:false,ok:'',nope:'❌ Non ! Il n\'y avait PAS de voitures (no cars). La vie était très différente !'},
+  {text:'🧑‍🌾 Les gens travaillaient comme fermiers (farmers).',ans:true,ok:'✅ Oui ! Farmers, craftsmen et servants.',nope:''},
+  {text:'🏙️ Durham était une très grande ville.',ans:false,ok:'',nope:'❌ Non ! Durham était PETITE (small) mais importante (important).'},
+  {text:'🌉 Il y avait un pont (bridge) sur la rivière Wear.',ans:true,ok:'✅ Oui ! A bridge over the River Wear !',nope:''},
+];
+
+function initEx3(){
+  exS[3]=0; exT[3]=ex3Data.length;
+  document.getElementById('t3').textContent=ex3Data.length;
+  updScore(3);
+  document.getElementById('r3').className='result';
+  var box=document.getElementById('ex3Box');
+  box.innerHTML='';
+  box._ans=0;
+  ex3Data.forEach(function(item,i){
+    var d=document.createElement('div');
+    d.className='tf-row';
+    d.id='tf-'+i;
+    d.innerHTML='<span class="tf-text">'+(i+1)+'. '+item.text+'</span><div class="tf-btns"><div class="tf-btn" data-qi="'+i+'" data-val="true" onclick="clickEx3(this)">✅ Vrai</div><div class="tf-btn" data-qi="'+i+'" data-val="false" onclick="clickEx3(this)">❌ Faux</div></div><div class="tf-expl" id="tf-x-'+i+'"></div>';
+    box.appendChild(d);
+  });
+}
+
+function clickEx3(el){
+  var qi=parseInt(el.dataset.qi);
+  var row=document.getElementById('tf-'+qi);
+  if(row.dataset.done) return;
+  row.dataset.done='1';
+  var box=document.getElementById('ex3Box');
+  box._ans++;
+  var val=el.dataset.val==='true';
+  var item=ex3Data[qi];
+  var fb=document.getElementById('tf-x-'+qi);
+  row.querySelectorAll('.tf-btn').forEach(function(b){
+    var bv=b.dataset.val==='true';
+    if(bv===item.ans) b.classList.add('correct-answer');
+    if(bv===val && val!==item.ans) b.classList.add('wrong-answer');
+  });
+  if(val===item.ans){
+    exS[3]++;
+    fb.className='tf-expl visible ok';
+    fb.textContent=item.ok;
+  } else {
+    fb.className='tf-expl visible nope';
+    fb.textContent=item.nope;
+  }
+  updScore(3);
+  if(box._ans===ex3Data.length) showRes('r3',exS[3],exT[3]);
+}
+
+// ===== EX4: Manchester & Liverpool Match =====
+var ex4Pairs = [
+  {place:'Etihad Stadium',desc:'⚽ Le stade de Manchester City',emoji:'⚽'},
+  {place:'Eye of Manchester',desc:'🎡 Une grande roue pour voir la ville',emoji:'🎡'},
+  {place:'The Beatles Story',desc:'🎵 Un musée sur un groupe de musique',emoji:'🎵'},
+  {place:'Liverpool FC',desc:'⚽ Le club de foot de Liverpool',emoji:'⚽'},
+  {place:'Liverpool ONE',desc:'🛍️ Un grand centre commercial',emoji:'🛍️'},
+];
+
+var ex4Sel=null;
+
+function initEx4(){
+  ex4Sel=null;
+  exS[4]=0; exT[4]=ex4Pairs.length;
+  document.getElementById('t4').textContent=ex4Pairs.length;
+  updScore(4);
+  document.getElementById('r4').className='result';
+  var box=document.getElementById('ex4Box');
+  var shuffled=shuffle(ex4Pairs.map(function(p){return p.place;}));
+  box.innerHTML='<p style="font-weight:700;margin-bottom:8px;color:#7C3AED;">👆 Clique d\'abord sur un nom, puis sur sa case :</p><div class="match-pool" id="e4pool">'+
+    shuffled.map(function(p){return '<div class="match-chip" data-val="'+p+'" onclick="selEx4(this)">'+p+'</div>';}).join('')+
+    '</div><div class="match-target" id="e4tgt">'+
+    ex4Pairs.map(function(p,i){
+      return '<div class="match-row"><span class="desc">'+p.desc+'</span><div class="match-zone" data-ans="'+p.place+'" id="e4z-'+i+'" onclick="dropEx4(this)">❓</div></div>';
+    }).join('')+'</div>';
+}
+
+function selEx4(el){
+  if(el.classList.contains('placed'))return;
+  document.querySelectorAll('#e4pool .match-chip').forEach(function(c){c.classList.remove('sel');});
+  el.classList.add('sel');
+  ex4Sel=el;
+}
+
+function dropEx4(zone){
+  if(!ex4Sel) return;
+  if(zone.dataset.placed){
+    var prev=document.querySelector('#e4pool .match-chip[data-val="'+zone.dataset.placed+'"]');
+    if(prev)prev.classList.remove('placed');
+  }
+  zone.textContent=ex4Sel.dataset.val;
+  zone.dataset.placed=ex4Sel.dataset.val;
+  zone.classList.add('filled');
+  ex4Sel.classList.add('placed');
+  ex4Sel.classList.remove('sel');
+  ex4Sel=null;
+}
+
+function checkEx4(){
+  var c=0;
+  document.querySelectorAll('#e4tgt .match-zone').forEach(function(z){
+    z.classList.remove('correct','incorrect');
+    if(z.dataset.placed===z.dataset.ans){z.classList.add('correct');c++;}
+    else if(z.dataset.placed) z.classList.add('incorrect');
+  });
+  exS[4]=c; updScore(4); showRes('r4',c,ex4Pairs.length);
+}
+
+// ===== EX5: Vocabulary QCM =====
+var ex5Data = [
+  {q:'🏰 "A castle" veut dire...',opts:['Un château','Un pont','Une église'],ans:0,fb:'Castle = château ! 🏰'},
+  {q:'⛪ "A cathedral" veut dire...',opts:['Une cathédrale','Un château','Un marché'],ans:0,fb:'Cathedral = cathédrale ! ⛪'},
+  {q:'🌉 "A bridge" veut dire...',opts:['Un pont','Un mur','Un bateau'],ans:0,fb:'Bridge = pont ! 🌉'},
+  {q:'🙏 "Monks" veut dire...',opts:['Des moines','Des soldats','Des fermiers'],ans:0,fb:'Monks = moines ! 🙏'},
+  {q:'🧑‍🌾 "Farmers" veut dire...',opts:['Des fermiers','Des moines','Des rois'],ans:0,fb:'Farmers = fermiers ! 🧑‍🌾'},
+  {q:'⚔️ "A sword" veut dire...',opts:['Une épée','Un bouclier','Un casque'],ans:0,fb:'Sword = épée ! ⚔️'},
+  {q:'🛡️ "A shield" veut dire...',opts:['Un bouclier','Une épée','Un bateau'],ans:0,fb:'Shield = bouclier ! 🛡️'},
+  {q:'👑 "A king" veut dire...',opts:['Un roi','Un moine','Un fermier'],ans:0,fb:'King = roi ! 👑'},
+  {q:'🧱 "A wall" veut dire...',opts:['Un mur','Un pont','Une rivière'],ans:0,fb:'Wall = mur ! 🧱'},
+  {q:'🌊 "The sea" veut dire...',opts:['La mer','La terre','Le ciel'],ans:0,fb:'Sea = mer ! 🌊'},
+];
+
+function initEx5(){
+  var items=shuffle(ex5Data).slice(0,7);
+  exS[5]=0; exT[5]=items.length;
+  document.getElementById('t5').textContent=items.length;
+  updScore(5);
+  document.getElementById('r5').className='result';
+  var box=document.getElementById('ex5Box');
+  box.innerHTML='';
+  box._data=items;
+  box._ans=0;
+  items.forEach(function(item,qi){
+    var opts=item.opts.slice();
+    // Shuffle but track correct answer
+    var correctText=opts[item.ans];
+    opts=shuffle(opts);
+    var correctIdx=opts.indexOf(correctText);
+    var d=document.createElement('div');
+    d.className='q-block';
+    d.innerHTML='<p class="qtxt">'+(qi+1)+'. '+item.q+'</p><div class="q-opts" id="q5o-'+qi+'">'+
+      opts.map(function(o,oi){return '<div class="q-opt" data-qi="'+qi+'" data-oi="'+oi+'" data-correct="'+(oi===correctIdx?'1':'0')+'" onclick="clickEx5(this)">'+o+'</div>';}).join('')+
+      '</div><div class="q-feedback" id="q5f-'+qi+'"></div>';
+    box.appendChild(d);
+    // Store correct for this question
+    d.dataset.fb=item.fb;
+  });
+}
+
+function clickEx5(el){
+  var qi=parseInt(el.dataset.qi);
+  var par=el.parentElement;
+  if(par.dataset.done) return;
+  par.dataset.done='1';
+  var box=document.getElementById('ex5Box');
+  box._ans++;
+  var isCorrect=el.dataset.correct==='1';
+  var fb=document.getElementById('q5f-'+qi);
+  var block=el.closest('.q-block');
+  par.querySelectorAll('.q-opt').forEach(function(o){
+    if(o.dataset.correct==='1') o.classList.add('correct-answer');
+    if(o===el && !isCorrect) o.classList.add('wrong-answer');
+  });
+  if(isCorrect){
+    exS[5]++;
+    fb.className='q-feedback visible correct-fb';
+    fb.textContent='✅ Bravo ! '+block.dataset.fb;
+  } else {
+    fb.className='q-feedback visible wrong-fb';
+    fb.textContent='💡 Pas tout à fait ! '+block.dataset.fb;
+  }
+  updScore(5);
+  if(box._ans===box._data.length) showRes('r5',exS[5],exT[5]);
+}
+
+// ===== CONFETTI =====
+function doConfetti(){
+  var cv=document.getElementById('confetti');
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var pcs=[],cols=['#7C3AED','#10B981','#F59E0B','#EF4444','#EC4899','#3B82F6','#6366F1'];
+  for(var i=0;i<100;i++)pcs.push({x:Math.random()*cv.width,y:-20-Math.random()*300,w:8+Math.random()*7,h:5+Math.random()*4,c:cols[Math.floor(Math.random()*cols.length)],vy:2+Math.random()*4,vx:-2+Math.random()*4,r:Math.random()*360,vr:-5+Math.random()*10,o:1});
+  var f=0;
+  function anim(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pcs.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.rot+=p.vr;if(f>70)p.o-=0.01;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.globalAlpha=Math.max(0,p.o);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    f++;
+    if(f<180)requestAnimationFrame(anim);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  anim();
+}
+
+// ===== INIT =====
+initEx1();initEx2();initEx3();initEx4();initEx5();
+</script>
+
+</body>
+</html>
